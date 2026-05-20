@@ -1,0 +1,43 @@
+# 1. Query to get a user's profile by their ID
+query GetUserProfile($userId: UUID!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it queries for public user profile data. Authorization will be handled by row-level security policies if implemented.") {
+  user(id: $userId) {
+    id
+    username
+    displayName
+    profilePictureUrl
+    bio
+  }
+}
+
+# 2. Mutation to create a new post (NoPost)
+mutation CreateNoPost($content: String!, $explanation: String, $imageUrl: String, $tags: [String!]) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users for creating posts.") {
+  noPost_insert(data: {
+    content: $content,
+    explanation: $explanation,
+    imageUrl: $imageUrl,
+    tags: $tags,
+    authorId_expr: "auth.uid",
+    createdAt_expr: "request.time"
+  })
+}
+
+# 3. Query to get posts created by the current user
+query MyNoPosts @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users as it fetches only their own posts.") {
+  noPosts(where: {author: {id_expr: "auth.uid"}}, orderBy: [{createdAt: DESC}]) {
+    id
+    content
+    createdAt
+    imageUrl
+    explanation
+    tags
+  }
+}
+
+# 4. Mutation for a user to follow another user
+mutation FollowUser($followeeId: UUID!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users as it allows them to follow other users.") {
+  follow_insert(data: {
+    followerId_expr: "auth.uid",
+    followeeId: $followeeId,
+    createdAt_expr: "request.time"
+  })
+}

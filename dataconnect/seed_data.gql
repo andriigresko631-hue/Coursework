@@ -1,0 +1,100 @@
+mutation CreateDemoData @transaction {
+  user_insertMany(data: [
+    {
+      id: "00000000-0000-0000-0000-000000000001",
+      username: "alice",
+      email: "alice@example.com",
+      createdAt: "2024-01-01T00:00:00Z",
+      displayName: "Alice Smith",
+      bio: "Software developer and open-source enthusiast.",
+      profilePictureUrl: "https://example.com/alice_avatar.jpg"
+    },
+    {
+      id: "00000000-0000-0000-0000-000000000002",
+      username: "bob",
+      email: "bob@example.com",
+      createdAt: "2024-01-02T00:00:00Z",
+      displayName: "Bob Johnson",
+      bio: "Passionate about data science and machine learning.",
+      profilePictureUrl: "https://example.com/bob_avatar.jpg"
+    },
+    {
+      id: "00000000-0000-0000-0000-000000000003",
+      username: "charlie",
+      email: "charlie@example.com",
+      createdAt: "2024-01-03T00:00:00Z",
+      displayName: "Charlie Brown",
+      bio: "Loves photography and hiking.",
+      profilePictureUrl: "https://example.com/charlie_avatar.jpg"
+    }
+  ])
+  noPost_insertMany(data: [
+    {
+      id: "00000000-0000-0000-0000-000000000011",
+      authorId: "00000000-0000-0000-0000-000000000001",
+      content: "This is Alice's first post about her new project!",
+      createdAt: "2024-01-05T10:00:00Z",
+      explanation: "Sharing progress on my latest open-source endeavor.",
+      tags: ["opensource", "programming", "webdev"]
+    },
+    {
+      id: "00000000-0000-0000-0000-000000000012",
+      authorId: "00000000-0000-0000-0000-000000000002",
+      content: "Exploring new datasets for machine learning applications.",
+      createdAt: "2024-01-06T11:30:00Z",
+      explanation: "Fascinating insights from the latest public datasets.",
+      tags: ["datascience", "machinelearning", "analytics"]
+    },
+    {
+      id: "00000000-0000-0000-0000-000000000013",
+      authorId: "00000000-0000-0000-0000-000000000003",
+      content: "A beautiful sunset captured during my recent hike.",
+      createdAt: "2024-01-07T18:00:00Z",
+      explanation: "Nature's beauty at its finest.",
+      imageUrl: "https://example.com/sunset.jpg",
+      tags: ["photography", "nature", "hiking"]
+    }
+  ])
+  comment_insertMany(data: [
+    {
+      id: "00000000-0000-0000-0000-000000000021",
+      authorId: "00000000-0000-0000-0000-000000000002",
+      noPostId: "00000000-0000-0000-0000-000000000011",
+      content: "Great work, Alice! Looking forward to seeing the finished product.",
+      createdAt: "2024-01-05T10:30:00Z"
+    },
+    {
+      id: "00000000-0000-0000-0000-000000000022",
+      authorId: "00000000-0000-0000-0000-000000000001",
+      noPostId: "00000000-0000-0000-0000-000000000012",
+      content: "Interesting topic, Bob! What kind of datasets are you working with?",
+      createdAt: "2024-01-06T12:00:00Z"
+    },
+    {
+      id: "00000000-0000-0000-0000-000000000023",
+      authorId: "00000000-0000-0000-0000-000000000001",
+      noPostId: "00000000-0000-0000-0000-000000000013",
+      content: "Stunning photo, Charlie! The colors are incredible.",
+      createdAt: "2024-01-07T18:30:00Z"
+    }
+  ])
+  follow_insertMany(data: [
+    {
+      followerId: "00000000-0000-0000-0000-000000000001",
+      followeeId: "00000000-0000-0000-0000-000000000002",
+      createdAt: "2024-01-08T09:00:00Z"
+    },
+    {
+      followerId: "00000000-0000-0000-0000-000000000002",
+      followeeId: "00000000-0000-0000-0000-000000000001",
+      createdAt: "2024-01-08T09:05:00Z"
+    }
+  ])
+  agreement_insertMany(data: [
+    {
+      userId: "00000000-0000-0000-0000-000000000001",
+      noPostId: "00000000-0000-0000-0000-000000000013",
+      createdAt: "2024-01-09T14:00:00Z"
+    }
+  ])
+}

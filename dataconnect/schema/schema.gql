@@ -1,0 +1,36 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  displayName: String
+  bio: String
+  profilePictureUrl: String
+}
+
+type NoPost @table {
+  content: String!
+  createdAt: Timestamp!
+  imageUrl: String
+  explanation: String
+  tags: [String]
+  author: User
+}
+
+type Agreement @table(key: ["user", "noPost"]) {
+  createdAt: Timestamp!
+  user: User!
+  noPost: NoPost!
+}
+
+type Comment @table {
+  content: String!
+  createdAt: Timestamp!
+  author: User
+  noPost: NoPost
+}
+
+type Follow @table(key: ["follower", "followee"]) {
+  createdAt: Timestamp!
+  follower: User!
+  followee: User!
+}

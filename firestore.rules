@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Замініть email на той самий, що в .env.local → REACT_APP_ADMIN_EMAILS
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email in [
+        "admin@example.com"
+      ];
+    }
+
+    match /routes/{routeId} {
+      allow read: if isSignedIn();
+      // Дозволяє початкове заповнення колекції будь-якому залогіненому користувачу (seed з додатку)
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin();
+    }
+
+    match /tickets/{ticketId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.priceUah is number;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
